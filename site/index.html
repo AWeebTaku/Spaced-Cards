@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spaced Cards: flashcards that remember when you forget</title>
+<meta name="description" content="A local-first flashcard app with the FSRS scheduler, a fast review screen and no account. Try it in your browser or install the Android app.">
+<meta name="theme-color" content="#EFE7D6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16171B" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="Spaced Cards">
+<meta property="og:description" content="Remember more, review less. A local-first flashcard app with the FSRS scheduler.">
+<meta property="og:image" content="img/icon-512.png">
+<link rel="preload" href="fonts/zen-maru-gothic-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/mark.svg" alt="" width="34" height="34">Spaced Cards</a>
+    <ul>
+      <li><a href="#demo">Demo</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="https://github.com/AWeebTaku/Spaced-Cards">GitHub</a></li>
+      <li><a class="btn" href="#demo">Try the demo</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1>Remember more, review less.</h1>
+        <p>A local-first flashcard app with the FSRS scheduler, a fast review screen and no account.</p>
+        <div class="cta-row">
+          <a class="btn" href="#demo">Try the demo</a>
+          <a class="btn ghost" href="https://github.com/AWeebTaku/Spaced-Cards/releases/latest"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176,148a12,12,0,1,1-12-12A12,12,0,0,1,176,148ZM92,136a12,12,0,1,0,12,12A12,12,0,0,0,92,136Zm148,24v24a16,16,0,0,1-16,16H32a16,16,0,0,1-16-16V161.13A113.38,113.38,0,0,1,51.4,78.72L26.34,53.66A8,8,0,0,1,37.66,42.34L63.82,68.5a111.43,111.43,0,0,1,128.55-.19l26-26a8,8,0,0,1,11.32,11.32L204.82,78.5c.75.71,1.5,1.43,2.24,2.17A111.25,111.25,0,0,1,240,160Zm-16,0a96,96,0,0,0-96-96h-.34C74.91,64.18,32,107.75,32,161.13V184H224Z"/></svg>Download for Android</a>
+        </div>
+      </div>
+      <div class="deck-wrap">
+        <div class="deck" data-deck></div>
+        <div class="rate" data-rate>
+          <button type="button">Again<small>10m</small></button>
+          <button type="button">Hard<small>2d</small></button>
+          <button type="button">Good<small>5d</small></button>
+          <button type="button">Easy<small>12d</small></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo pad" id="demo">
+    <div class="wrap">
+      <div class="demo-copy" data-reveal>
+        <h2>Try it right here</h2>
+        <p>This is the real app running in your browser. Add a sample deck and start reviewing. Your cards stay on this device.</p>
+        <ul class="keys">
+          <li><kbd>Space</kbd> Flip the card</li>
+          <li><kbd>1 to 4</kbd> Again, Hard, Good, Easy</li>
+          <li><kbd>Z</kbd> Undo the last rating</li>
+        </ul>
+        <a class="textlink" href="app/" target="_blank" rel="noopener">Open full screen <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+      </div>
+      <div class="phone" data-reveal style="--d:2">
+        <iframe src="app/" title="Spaced Cards live demo" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="how pad">
+    <div class="wrap">
+      <h2 data-reveal>Three moves per card</h2>
+      <div class="hang">
+        <article class="tag" data-hang style="--d:0"><span class="kanji" lang="ja" aria-hidden="true">加</span><h3>Add</h3><p>Type a card, or import a CSV or an Anki text export. Markdown works on both sides.</p></article>
+        <article class="tag" data-hang style="--d:1"><span class="kanji" lang="ja" aria-hidden="true">返</span><h3>Flip</h3><p>Tap or press space. The answer turns over without moving anything on screen.</p></article>
+        <article class="tag" data-hang style="--d:2"><span class="kanji" lang="ja" aria-hidden="true">評</span><h3>Rate</h3><p>Pick Again, Hard, Good or Easy. The scheduler chooses when the card comes back.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" id="features" style="padding-top:40px">
+    <div class="wrap bento">
+      <h2 data-reveal>Built to be used every day</h2>
+      <article class="cell c-a" data-reveal><span class="ico"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V156.69l50.34-50.35a8,8,0,0,1,11.32,0L128,132.69,180.69,80H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V91.31l-58.34,58.35a8,8,0,0,1-11.32,0L96,123.31l-56,56V200H224A8,8,0,0,1,232,208Z"/></svg></span><h3>A scheduler you can check</h3><p>FSRS-5 with 21 tests, including a step-by-step comparison against the ts-fsrs reference implementation.</p></article>
+      <article class="cell c-b" data-reveal style="--d:1"><span class="ico"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L81.32,88.55l-.06.12A65,65,0,0,0,72,88a64,64,0,0,0,0,128h88a87.34,87.34,0,0,0,31.8-5.93l10.28,11.31a8,8,0,1,0,11.84-10.76ZM160,200H72a48,48,0,0,1,0-96c1.1,0,2.2,0,3.3.12A88.4,88.4,0,0,0,72,128a8,8,0,0,0,16,0,72.25,72.25,0,0,1,5.06-26.54l87,95.7A71.66,71.66,0,0,1,160,200Zm88-72a87.89,87.89,0,0,1-22.35,58.61A8,8,0,0,1,213.71,176,72,72,0,0,0,117.37,70a8,8,0,0,1-9.48-12.89A88,88,0,0,1,248,128Z"/></svg></span><h3>Works offline</h3><p>Cards live in a local SQLite file. No account and no sync.</p></article>
+      <article class="cell c-c" data-reveal style="--d:1"><h3>Stats that stay simple</h3><p>Reviews per day and retention, on one screen.</p><img src="img/stats.png" alt="The stats screen of Spaced Cards" width="300" height="585" loading="lazy"></article>
+      <article class="cell c-d" data-reveal style="--d:2"><span class="ico"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-42.34-61.66a8,8,0,0,1,0,11.32l-24,24a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L120,164.69V120a8,8,0,0,1,16,0v44.69l10.34-10.35A8,8,0,0,1,157.66,154.34Z"/></svg></span><h3>Bring your cards with you</h3><p>Import CSV or Anki text exports and get a report of anything that was skipped. Export to CSV or JSON any time.</p></article>
+      <article class="cell c-e" data-reveal style="--d:3"><span class="ico"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z"/></svg></span><h3>Undo the last rating</h3><p>Every review is written atomically, so a crash never loses one.</p></article>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap">
+      <div class="close-card" data-reveal>
+        <div>
+          <h2>Study tonight.</h2>
+          <p>Open the demo, or install the Android app and keep your cards on your phone.</p>
+          <div class="cta-row">
+            <a class="btn" href="#demo">Try the demo</a>
+            <a class="btn ghost" href="https://github.com/AWeebTaku/Spaced-Cards/releases/latest"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176,148a12,12,0,1,1-12-12A12,12,0,0,1,176,148ZM92,136a12,12,0,1,0,12,12A12,12,0,0,0,92,136Zm148,24v24a16,16,0,0,1-16,16H32a16,16,0,0,1-16-16V161.13A113.38,113.38,0,0,1,51.4,78.72L26.34,53.66A8,8,0,0,1,37.66,42.34L63.82,68.5a111.43,111.43,0,0,1,128.55-.19l26-26a8,8,0,0,1,11.32,11.32L204.82,78.5c.75.71,1.5,1.43,2.24,2.17A111.25,111.25,0,0,1,240,160Zm-16,0a96,96,0,0,0-96-96h-.34C74.91,64.18,32,107.75,32,161.13V184H224Z"/></svg>Download for Android</a>
+          </div>
+        </div>
+        <img src="img/icon-512.png" alt="" width="168" height="168" loading="lazy">
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Spaced Cards, released under the MIT license.</span>
+    <a href="https://github.com/AWeebTaku/Spaced-Cards"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>Source on GitHub</a>
+  </div>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>

@@ -30,7 +30,9 @@ A 60-second walkthrough is in [`docs/demo.mp4`](docs/demo.mp4).
 packages/fsrs   FSRS-5 scheduler, pure TypeScript, no dependencies
 packages/core   import/export, daily queue, stats, storage interface + SQLite and in-memory repos
 app             Expo app (expo-router screens, expo-sqlite on devices, localStorage on web)
-scripts         headless-Chrome smoke test + screenshot/demo recorder for the web build
+scripts         headless-Chrome smoke test, screenshot/demo recorder, GitHub Pages site build
+site            landing page (the web demo is embedded from /app)
+branding        icon sources (SVG)
 ```
 
 All logic lives in the two packages and is tested without a device. The app is a thin UI over `StudyService`.
@@ -65,7 +67,7 @@ npm run e2e:web           # builds the web export, drives it in headless Chrome,
 node scripts/record-demo.mjs
 ```
 
-The web build stores data in `localStorage` (the SQLite module is native-only here), so it is a demo, not the primary target. `.github/workflows/deploy-web.yml` publishes it to GitHub Pages.
+The web build stores data in `localStorage` (the SQLite module is native-only here), so it is a demo, not the primary target. `.github/workflows/deploy-web.yml` publishes the landing page with the demo embedded to GitHub Pages (`npm run build:site` builds it locally into `_site/`).
 
 ### Android APK
 

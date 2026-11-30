@@ -9,7 +9,8 @@
     "test": "npm test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "build:web": "npm run build:web -w @spaced/app",
-    "e2e:web": "npm run build:web && node scripts/screenshots.mjs"
+    "e2e:web": "npm run build:web && node scripts/screenshots.mjs",
+    "build:site": "node scripts/build-site.mjs"
   },
   "devDependencies": {
     "puppeteer-core": "^25.18.1"

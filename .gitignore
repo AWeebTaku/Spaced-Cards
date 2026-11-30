@@ -6,3 +6,4 @@ dist/
 app/android/
 app/ios/
 release/
+_site/

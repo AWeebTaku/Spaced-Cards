@@ -42,11 +42,12 @@ await shot('home');
 await click('Study all decks');
 await page.waitForSelector('[aria-label^="Card"]', { timeout: 5000 });
 assert((await text()).includes('hola') || (await text()).length > 0, 'study opened');
+await new Promise((r) => setTimeout(r, 900)); // let the deal-in animation settle
 const before = await page.evaluate(() => document.querySelector('[aria-label^="Card"]').getBoundingClientRect().toJSON());
 await page.keyboard.press('Space');
-await new Promise((r) => setTimeout(r, 300));
+await new Promise((r) => setTimeout(r, 600));
 const after = await page.evaluate(() => document.querySelector('[aria-label^="Card"]').getBoundingClientRect().toJSON());
-assert(before.height === after.height && before.top === after.top, 'card did not move on flip');
+assert(Math.abs(before.height - after.height) < 1 && Math.abs(before.top - after.top) < 1, 'card did not move on flip'); // spring may leave sub-pixel residue
 await shot('review');
 await page.keyboard.press('3');
 await new Promise((r) => setTimeout(r, 300));

@@ -10,7 +10,7 @@ export default function Layout() {
   return (
     <StoreProvider fallback={<View style={{ flex: 1, padding: 24, justifyContent: 'center' }}><Text>Could not open the database.</Text></View>}>
       <StatusBar style="auto" />
-      <Stack screenOptions={{ headerStyle: { backgroundColor: t.bg }, headerTintColor: t.text, contentStyle: { backgroundColor: t.bg }, headerShadowVisible: false }}>
+      <Stack screenOptions={{ headerStyle: { backgroundColor: t.bg }, headerTintColor: t.text, contentStyle: { backgroundColor: t.bg }, headerShadowVisible: false, headerTitleStyle: { fontWeight: '700' } }}>
         <Stack.Screen name="index" options={{ title: 'Spaced Cards' }} />
         <Stack.Screen name="stats" options={{ title: 'Stats' }} />
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
