@@ -1,15 +1,15 @@
 import { useColorScheme } from 'react-native';
 
-// Washi-paper palette: beige paper, sumi ink, one indigo accent. Rating colours stay muted so they read on paper.
+// Washi-paper palette, shared token-for-token with site/styles.css: beige paper, sumi ink, one warm umber accent. No blues. Rating colours stay muted so they read on paper.
 const light = {
-  bg: '#F1EADB', card: '#FBF7EC', text: '#26262B', sub: '#6B665A', border: '#DDD2BC',
-  primary: '#2E4A6B', onPrimary: '#FBF7EC', shadow: 'rgba(46, 74, 107, 0.12)',
-  again: '#9C3F3F', hard: '#8A6420', good: '#3F6B4A', easy: '#2E4A6B', onRating: '#FBF7EC', danger: '#9C3F3F',
+  bg: '#EFE7D6', card: '#FBF7EC', text: '#26262B', sub: '#5F5A4F', border: '#D6CAB2',
+  primary: '#5B4636', onPrimary: '#FBF7EC', shadow: 'rgba(91, 70, 54, 0.14)',
+  again: '#9C3F3F', hard: '#8F6320', good: '#4E6B43', easy: '#7A5468', onRating: '#FBF7EC', danger: '#9C3F3F',
 };
 const dark: typeof light = {
-  bg: '#17181C', card: '#212228', text: '#ECE6D8', sub: '#A29C8E', border: '#34353D',
-  primary: '#9DB4D3', onPrimary: '#17181C', shadow: 'rgba(0, 0, 0, 0.35)',
-  again: '#E39A9A', hard: '#DDB56A', good: '#8FC49B', easy: '#9DB4D3', onRating: '#17181C', danger: '#E39A9A',
+  bg: '#16171B', card: '#25262C', text: '#EDE7DA', sub: '#AAA498', border: '#383941',
+  primary: '#D9BE9C', onPrimary: '#16171B', shadow: 'rgba(0, 0, 0, 0.35)',
+  again: '#E39A9A', hard: '#DDB56A', good: '#A8C79A', easy: '#D1A9BF', onRating: '#16171B', danger: '#E39A9A',
 };
 
 export type Theme = typeof light;

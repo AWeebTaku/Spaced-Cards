@@ -1,5 +1,5 @@
 /* Spaced Cards landing page.
-   Language: washi paper, sumi ink, one indigo accent.
+   Language: washi paper, sumi ink, one umber accent.
    Shape rule: controls 12px, surfaces 20px, everywhere.
    Z-index scale: nav 20, paper grain 30. */
 @font-face { font-family: "Zen Maru Gothic"; font-weight: 400; font-display: swap; src: url(fonts/zen-maru-gothic-latin-400-normal.woff2) format("woff2"); }
@@ -8,7 +8,7 @@
 
 :root {
   --bg: #EFE7D6; --bg2: #E6DCC6; --paper: #FBF7EC; --ink: #26262B; --sub: #5F5A4F; --line: #D6CAB2;
-  --accent: #2E4A6B; --on-accent: #FBF7EC; --glow: 46 74 107;
+  --accent: #5B4636; --on-accent: #FBF7EC; --glow: 91 70 54;
   --grain: .5; --grain-blend: multiply;
   --r-ctl: 12px; --r-surf: 20px;
   --font: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
@@ -19,7 +19,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #16171B; --bg2: #1C1D22; --paper: #25262C; --ink: #EDE7DA; --sub: #AAA498; --line: #383941;
-    --accent: #A9BEDA; --on-accent: #16171B; --glow: 0 0 0;
+    --accent: #D9BE9C; --on-accent: #16171B; --glow: 0 0 0;
     --grain: .35; --grain-blend: screen;
   }
 }
