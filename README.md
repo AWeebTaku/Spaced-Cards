@@ -1,10 +1,12 @@
 # Spaced Cards
 
 <!-- badges:start -->
-[![CI](https://github.com/AWeebTaku/Spaced-Cards/actions/workflows/ci.yml/badge.svg)](https://github.com/AWeebTaku/Spaced-Cards/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/AWeebTaku/Spaced-Cards/blob/main/LICENSE) ![React Native](https://img.shields.io/badge/React%20Native-20232A?logo=react&logoColor=white) ![Expo](https://img.shields.io/badge/Expo-000020?logo=expo&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20Web-lightgrey)
+[![CI](https://github.com/AWeebTaku/Spaced-Cards/actions/workflows/ci.yml/badge.svg)](https://github.com/AWeebTaku/Spaced-Cards/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/AWeebTaku/Spaced-Cards/blob/main/LICENSE) ![React Native](https://img.shields.io/badge/React%20Native-20232A?logo=react&logoColor=white) ![Expo](https://img.shields.io/badge/Expo-000020?logo=expo&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Web-lightgrey) [![Release](https://img.shields.io/github/v/release/AWeebTaku/Spaced-Cards)](https://github.com/AWeebTaku/Spaced-Cards/releases/latest) [![Live demo](https://img.shields.io/badge/demo-live-5B4636)](https://aweebtaku.github.io/Spaced-Cards/)
 <!-- badges:end -->
 
-A small, local-first flashcard app for Android, iOS and the web, built with React Native (Expo) and TypeScript. It schedules reviews with **FSRS**, the modern open spaced-repetition algorithm, and keeps all data on the device in SQLite.
+A small, local-first flashcard app for Android and the web, built with React Native (Expo) and TypeScript. It schedules reviews with **FSRS**, the modern open spaced-repetition algorithm, and keeps all data on the device in SQLite.
+
+**[Try the live demo](https://aweebtaku.github.io/Spaced-Cards/)** or **[download the Android APK](https://github.com/AWeebTaku/Spaced-Cards/releases/latest)**.
 
 | Home | Review | Stats |
 |---|---|---|
@@ -57,7 +59,7 @@ npm test                  # scheduler, core and storage tests
 npm run typecheck
 
 cd app
-npx expo start            # scan the QR code with Expo Go, or press a / i / w
+npx expo start            # scan the QR code with Expo Go, or press a for Android, w for web
 ```
 
 ### Web demo
@@ -77,7 +79,7 @@ Tagging a release (`git tag v0.1.0 && git push --tags`) runs `.github/workflows/
 cd app && npx expo prebuild --platform android && cd android && ./gradlew assembleRelease
 ```
 
-The APK is signed with the debug keystore until you configure your own for Play. iOS builds go through EAS (`eas build --platform ios`) and need a paid Apple developer account for device install or TestFlight.
+The release APK is built on EAS and signed with the project's EAS-managed keystore.
 
 ## Import formats
 
