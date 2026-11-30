@@ -12,7 +12,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#EBE1CE",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -34,8 +34,9 @@
     "scheme": "spacedcards",
     "extra": {
       "eas": {
-        "projectId": "1d36fde0-cfa4-4605-a800-a7e398df86ea"
+        "projectId": "bab61c88-6cdf-45ac-9d90-d95248368955"
       }
-    }
+    },
+    "owner": "aweebtaku"
   }
 }
