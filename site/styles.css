@@ -1,7 +1,7 @@
 /* Spaced Cards landing page.
    Language: washi paper, sumi ink, one umber accent.
    Shape rule: controls 12px, surfaces 20px, everywhere.
-   Z-index scale: nav 20, paper grain 30. */
+   Z-index scale: nav 20. */
 @font-face { font-family: "Zen Maru Gothic"; font-weight: 400; font-display: swap; src: url(fonts/zen-maru-gothic-latin-400-normal.woff2) format("woff2"); }
 @font-face { font-family: "Zen Maru Gothic"; font-weight: 500; font-display: swap; src: url(fonts/zen-maru-gothic-latin-500-normal.woff2) format("woff2"); }
 @font-face { font-family: "Zen Maru Gothic"; font-weight: 700; font-display: swap; src: url(fonts/zen-maru-gothic-latin-700-normal.woff2) format("woff2"); }
@@ -9,7 +9,7 @@
 :root {
   --bg: #EFE7D6; --bg2: #E6DCC6; --paper: #FBF7EC; --ink: #26262B; --sub: #5F5A4F; --line: #D6CAB2;
   --accent: #5B4636; --on-accent: #FBF7EC; --glow: 91 70 54;
-  --grain: .5; --grain-blend: multiply;
+  --tex: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='700'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.004' numOctaves='1' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .32  .32 0 0 0 -.09'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); 
   --r-ctl: 12px; --r-surf: 20px;
   --font: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
   --spring: cubic-bezier(.34, 1.45, .64, 1);
@@ -20,23 +20,16 @@
   :root {
     --bg: #16171B; --bg2: #1C1D22; --paper: #25262C; --ink: #EDE7DA; --sub: #AAA498; --line: #383941;
     --accent: #D9BE9C; --on-accent: #16171B; --glow: 0 0 0;
-    --grain: .35; --grain-blend: screen;
+    
   }
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.65 var(--font); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--tex) center top / 1400px 1400px, var(--bg); color: var(--ink); font: 400 1.0625rem/1.65 var(--font); -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-/* Paper grain and fibres: one fixed, non-interactive layer, never on scrolling content. */
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: var(--grain); mix-blend-mode: var(--grain-blend);
-  background:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .27  1.1 0 0 0 -.38'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
-    repeating-linear-gradient(98deg, transparent 0 3px, rgb(120 100 70 / .035) 3px 4px, transparent 4px 9px);
-}
 
 .wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
 h1, h2, h3 { font-weight: 700; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
@@ -85,9 +78,7 @@ svg.i { width: 1.25em; height: 1.25em; flex: none; }
 .inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s var(--spring); border-radius: inherit; }
 .card.flipped .inner { transform: rotateY(180deg); }
 .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: var(--r-surf);
-  background:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .42  0 0 0 0 .3  .9 0 0 0 -.3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
-    var(--paper);
+  background: var(--paper);
   border: 1px solid var(--line); box-shadow: 0 18px 40px rgb(var(--glow) / .16), 0 2px 0 rgb(255 255 255 / .35) inset;
   display: grid; place-content: center; text-align: center; padding: 28px; gap: 6px; }
 .face.back { transform: rotateY(180deg); }
@@ -119,15 +110,13 @@ kbd { font: 700 .9rem/1 var(--font); min-width: 40px; text-align: center; paddin
 .textlink { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ink); text-underline-offset: 5px; }
 .phone { justify-self: center; width: min(100%, 392px); padding: 12px; border-radius: 40px; background: var(--paper); border: 1px solid var(--line);
   box-shadow: 0 30px 60px rgb(var(--glow) / .22); }
-.phone iframe { display: block; width: 100%; height: min(760px, 78dvh); min-height: 560px; border: 0; border-radius: 28px; background: var(--bg); }
+.phone iframe { display: block; width: 100%; height: 740px; border: 0; border-radius: 28px; background: var(--bg); }
 
 /* How it works: cards hang from their ring hole and settle. */
 .how h2 { margin-bottom: 64px; }
 .hang { display: flex; align-items: flex-start; gap: 32px; }
 .tag { position: relative; flex: 1 1 0; border-radius: var(--r-surf); padding: 64px 28px 30px; min-height: 280px; display: grid; align-content: end; gap: 10px;
-  background:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .42  0 0 0 0 .3  .9 0 0 0 -.3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
-    var(--paper);
+  background: var(--paper);
   border: 1px solid var(--line); box-shadow: 0 16px 34px rgb(var(--glow) / .13); transform-origin: 26px 26px; }
 .tag::before { content: ""; position: absolute; top: 18px; left: 20px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); }
 .tag:nth-child(1) { flex-grow: 1.35; margin-top: 0; }

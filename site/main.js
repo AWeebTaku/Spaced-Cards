@@ -71,3 +71,20 @@ if (stage && rate) {
   };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; clear(); if (visible) tick(); }, { threshold: 0.5 }).observe(stage);
 }
+
+// Demo frame: hide scrollbars inside the embedded app and keep wheel scrolling from hijacking the page.
+const demo = document.querySelector('.phone iframe');
+if (demo) {
+  const calm = () => {
+    try {
+      const d = demo.contentDocument;
+      if (!d || d.getElementById('calm-scroll')) return;
+      const s = d.createElement('style');
+      s.id = 'calm-scroll';
+      s.textContent = '*{scrollbar-width:none;overscroll-behavior:none}*::-webkit-scrollbar{display:none}';
+      d.head.appendChild(s);
+    } catch { /* cross-origin: leave as is */ }
+  };
+  demo.addEventListener('load', calm);
+  if (demo.contentDocument?.readyState === 'complete') calm();
+}
