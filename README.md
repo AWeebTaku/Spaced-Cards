@@ -51,6 +51,67 @@ Tests (`npm test`):
 
 The storage layer is tested with one contract suite run against both repos. The SQLite repo runs against a real database through `node:sqlite`.
 
+## Set up
+
+You can develop on Linux, macOS or Windows. The app targets Android and the web.
+
+### Requirements
+
+| Tool | Version | Needed for |
+|---|---|---|
+| Node.js | 22.5 or newer (CI uses 24) | everything; the SQLite tests use the built-in `node:sqlite` |
+| npm | 10 or newer (ships with Node) | installing the workspaces |
+| Git | any recent | cloning |
+| Chrome or Chromium | any recent | only `npm run e2e:web` and the demo recorder |
+| ffmpeg | any recent | only `scripts/record-demo.mjs` |
+| Android Studio (SDK + emulator) or the Expo Go app | current | only to run on Android; Expo Go on a phone is the simplest route |
+| JDK 17 | 17 | only for a local Gradle build (`expo prebuild`); EAS builds need none |
+
+### Linux
+
+```bash
+# Node: use your package manager, or nvm / fnm
+sudo apt install git            # Debian/Ubuntu; on Arch: sudo pacman -S git nodejs npm
+curl -fsSL https://fnm.vercel.app/install | bash && fnm install 24
+
+git clone https://github.com/AWeebTaku/Spaced-Cards.git
+cd Spaced-Cards && npm install
+```
+
+For the browser scripts the Chrome path defaults to `/usr/bin/google-chrome-stable`. Point `CHROME` at another binary if yours differs, for example `CHROME=/usr/bin/chromium npm run e2e:web`.
+
+### macOS
+
+```bash
+brew install git node@24        # or use nvm / fnm
+git clone https://github.com/AWeebTaku/Spaced-Cards.git
+cd Spaced-Cards && npm install
+
+# Chrome path for the browser scripts
+export CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+```
+
+### Windows
+
+Use PowerShell, or WSL 2 for a Linux-like setup (recommended if you want the shell scripts and Gradle to behave exactly as in CI).
+
+```powershell
+winget install OpenJS.NodeJS.LTS Git.Git     # make sure Node is 22.5 or newer
+git clone https://github.com/AWeebTaku/Spaced-Cards.git
+cd Spaced-Cards; npm install
+
+# Chrome path for the browser scripts
+$env:CHROME = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+```
+
+Notes for Windows: keep the clone on a short path (for example `C:\dev`) to avoid Metro and Gradle path-length errors, and run the Android emulator from Android Studio. If Expo Go on a phone cannot reach the dev server, run `npx expo start --tunnel`.
+
+### Android on any system
+
+- **Phone:** install Expo Go, run `npx expo start` in `app/`, and scan the QR code. The phone and computer must be on the same network (or use `--tunnel`).
+- **Emulator:** install Android Studio, create a virtual device, set `ANDROID_HOME` to the SDK folder, start the emulator, then press `a` in the Expo terminal.
+- **Plain APK:** download it from the [latest release](https://github.com/AWeebTaku/Spaced-Cards/releases/latest) and allow installs from unknown sources.
+
 ## Run it
 
 ```bash
@@ -62,24 +123,81 @@ cd app
 npx expo start            # scan the QR code with Expo Go, or press a for Android, w for web
 ```
 
-### Web demo
+## How development works
+
+### Monorepo
+
+The repo is an npm workspace with three packages: `@spaced/fsrs`, `@spaced/core` and `@spaced/app`. A single `npm install` at the root links them. The two packages export their TypeScript source directly (`"main": "src/index.ts"`), so there is no build step between them: Metro and Vitest compile the source on the fly, and an edit in `packages/` shows up in the app straight away.
+
+### Where code goes
+
+- **Scheduling or scoring maths** goes in `packages/fsrs`. It has no dependencies and no platform code.
+- **Anything that decides behaviour** (queues, daily limits, import and export, stats, SQL) goes in `packages/core`, behind the `Repo` interface. It must run in plain Node so it can be tested without a device.
+- **UI only** goes in `app/src`. Screens are `expo-router` files under `app/src/app`, shared pieces are in `app/src/components`, and the app talks to the data through `StudyService`.
+
+### One storage interface, two backends
+
+`createRepo.ts` (Android) opens a SQLite file with `expo-sqlite` and wraps it in `SqlRepo`. `createRepo.web.ts` is picked automatically by Metro on web and keeps data in `localStorage`. Both implement `Repo`, and one contract test suite runs against `SqlRepo` (on `node:sqlite`) and the in-memory repo. When you add a column or a query, change `sqlRepo.ts` and `memoryRepo.ts` together and extend `repo.test.ts`.
+
+### Everyday loop
 
 ```bash
-npm run e2e:web           # builds the web export, drives it in headless Chrome, refreshes docs/*.png
-node scripts/record-demo.mjs
+npm test -w @spaced/core -- --watch    # re-run core tests on save
+npm test -w @spaced/fsrs               # scheduler tests
+npm run typecheck                      # all workspaces
+cd app && npx expo start               # run the UI with fast refresh
 ```
 
-The web build stores data in `localStorage` (the SQLite module is native-only here), so it is a demo, not the primary target. `.github/workflows/deploy-web.yml` publishes the landing page with the demo embedded to GitHub Pages (`npm run build:site` builds it locally into `_site/`).
+Write or update a test in `packages/*/test` first for any change to logic, then wire it into the UI. The app has no UI tests of its own; instead `npm run e2e:web` exports the web build and drives it in headless Chrome (add a sample deck, review cards, undo, then the stats and settings pages), failing on any console error. It also refreshes the screenshots in `docs/`.
 
-### Android APK
+### Scripts
 
-Tagging a release (`git tag v0.1.0 && git push --tags`) runs `.github/workflows/release-android.yml`, which builds an APK with EAS and attaches it to the GitHub Release. It needs an `EXPO_TOKEN` repository secret. To build locally instead:
+| Command | What it does |
+|---|---|
+| `npm test` | runs every workspace's tests |
+| `npm run typecheck` | `tsc --noEmit` in every workspace |
+| `npm run build:web` | `expo export --platform web` into `app/dist` |
+| `npm run e2e:web` | builds the web export, smoke-tests it in headless Chrome, rewrites `docs/*.png` |
+| `npm run build:site` | builds the landing page plus the web demo into `_site/` |
+| `node scripts/record-demo.mjs` | records `docs/demo.mp4` (needs Chrome and ffmpeg) |
+
+### Continuous integration and releases
+
+Three GitHub Actions workflows, all on Node 24:
+
+- `ci.yml` runs on every push to `main` and every pull request: `npm ci`, typecheck, tests and a web export. Run the same four commands locally before pushing.
+- `deploy-web.yml` runs on every push to `main`, builds the site and publishes it to GitHub Pages. Pages must be set to the "GitHub Actions" source.
+- `release-android.yml` runs when a tag starting with `v` is pushed. It builds an APK on EAS and attaches it to a GitHub Release.
+
+To cut a release:
+
+```bash
+git tag v0.2.0
+git push --tags
+```
+
+This needs an `EXPO_TOKEN` repository secret (expo.dev, Account settings, Access tokens). EAS builds are configured in `app/eas.json`: the `preview` profile produces an APK, `production` an app bundle.
+
+### Web demo
+
+The web build stores data in `localStorage` (the SQLite module is native-only here), so it is a demo, not the primary target. `npm run build:site` builds the landing page with the demo embedded into `_site/`.
+
+### Building the APK locally
+
+You normally do not need this, because CI builds on EAS. To build on your own machine (needs JDK 17 and the Android SDK):
 
 ```bash
 cd app && npx expo prebuild --platform android && cd android && ./gradlew assembleRelease
 ```
 
-The release APK is built on EAS and signed with the project's EAS-managed keystore.
+On Windows use `gradlew.bat assembleRelease`. A locally built APK is signed with a different key from the release APK, so Android will not install one over the other.
+
+### Troubleshooting
+
+- **`Cannot find module 'node:sqlite'`**: your Node is older than 22.5. Upgrade it.
+- **Metro serves stale code after changing a workspace package**: run `npx expo start --clear`.
+- **`e2e:web` cannot find Chrome**: set `CHROME` to the browser binary, as shown above.
+- **Expo Go shows a version mismatch**: update Expo Go from the store; the app targets the current Expo SDK.
 
 ## Import formats
 
